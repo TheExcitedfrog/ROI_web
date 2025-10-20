@@ -1,0 +1,47 @@
+{
+  "timestamp": "2025-10-19T03:04:07.885Z",
+  "testType": "浏览器插件真实功能测试",
+  "summary": {
+    "total": 6,
+    "passed": 3,
+    "failed": 3,
+    "passRate": "50.0"
+  },
+  "details": [
+    {
+      "name": "页面识别功能测试",
+      "status": "✅ 通过",
+      "details": null
+    },
+    {
+      "name": "数据提取功能测试",
+      "status": "❌ 失败",
+      "details": null
+    },
+    {
+      "name": "ROI计算功能测试",
+      "status": "❌ 失败",
+      "details": null
+    },
+    {
+      "name": "悬浮窗界面功能测试",
+      "status": "✅ 通过",
+      "details": null
+    },
+    {
+      "name": "消息通信功能测试",
+      "status": "❌ 失败",
+      "details": null
+    },
+    {
+      "name": "性能和资源测试",
+      "status": "✅ 通过",
+      "details": null
+    }
+  ],
+  "environment": {
+    "nodeVersion": "v18.20.8",
+    "platform": "darwin",
+    "pluginSize": "43.82 KB"
+  }
+}

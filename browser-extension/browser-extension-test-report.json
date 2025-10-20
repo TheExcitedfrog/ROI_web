@@ -1,0 +1,43 @@
+{
+  "timestamp": "2025-10-19T03:03:07.592Z",
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "passRate": "100.0"
+  },
+  "details": [
+    {
+      "name": "插件构建验证",
+      "status": "✅ 通过"
+    },
+    {
+      "name": "Manifest配置验证",
+      "status": "✅ 通过"
+    },
+    {
+      "name": "内容脚本功能验证",
+      "status": "✅ 通过"
+    },
+    {
+      "name": "页面识别逻辑测试",
+      "status": "✅ 通过"
+    },
+    {
+      "name": "悬浮计算器界面测试",
+      "status": "✅ 通过"
+    },
+    {
+      "name": "消息通信系统测试",
+      "status": "✅ 通过"
+    },
+    {
+      "name": "性能和兼容性测试",
+      "status": "✅ 通过"
+    },
+    {
+      "name": "安全性验证测试",
+      "status": "✅ 通过"
+    }
+  ]
+}

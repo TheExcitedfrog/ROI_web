@@ -1,0 +1,57 @@
+{
+  "timestamp": "2025-10-19T02:46:09.612Z",
+  "environment": {
+    "webAppUrl": "http://localhost:5173",
+    "apiUrl": "http://localhost:8787"
+  },
+  "results": [
+    {
+      "testCase": "WEB-首页",
+      "status": "FAIL",
+      "duration": 12,
+      "details": "首页HTML结构不正确"
+    },
+    {
+      "testCase": "WEB-注册页",
+      "status": "FAIL",
+      "duration": 4,
+      "details": "注册页面内容不正确"
+    },
+    {
+      "testCase": "WEB-登录页",
+      "status": "FAIL",
+      "duration": 1,
+      "details": "登录页面内容不正确"
+    },
+    {
+      "testCase": "WEB-计算器页",
+      "status": "FAIL",
+      "duration": 1,
+      "details": "计算器页面内容不正确"
+    },
+    {
+      "testCase": "WEB-静态资源",
+      "status": "PASS",
+      "duration": 3,
+      "details": "静态资源加载正常"
+    },
+    {
+      "testCase": "WEB-API连接",
+      "status": "PASS",
+      "duration": 3,
+      "details": "前端与API服务器连接正常"
+    },
+    {
+      "testCase": "WEB-性能",
+      "status": "PASS",
+      "duration": 21,
+      "details": "页面加载时间 1ms (符合要求)"
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "passed": 3,
+    "failed": 4,
+    "passRate": "42.9%"
+  }
+}

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROI计算器 - 设置</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1f2937;
+        }
+
+        .header p {
+            color: #6b7280;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            background: white;
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+
+        .tab.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1f2937;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-indicator.online {
+            background: #f0fdf4;
+            color: #166534;
+        }
+
+        .status-indicator.offline {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-dot.online {
+            background: #22c55e;
+        }
+
+        .status-dot.offline {
+            background: #ef4444;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .data-table th {
+            background: #f9fafb;
+            font-weight: 500;
+            color: #374151;
+            font-size: 12px;
+        }
+
+        .data-table td {
+            font-size: 14px;
+        }
+
+        .data-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+
+        .empty-state svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            z-index: 10000;
+            animation: slideInUp 0.3s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.success {
+            border-left: 4px solid #22c55e;
+        }
+
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .toast.info {
+            border-left: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ROI计算器设置</h1>
+            <p>管理您的扩展偏好设置和数据</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="general">通用设置</button>
+            <button class="tab" data-tab="calculation">计算设置</button>
+            <button class="tab" data-tab="data">数据管理</button>
+            <button class="tab" data-tab="about">关于</button>
+        </div>
+
+        <!-- 通用设置 -->
+        <div id="general-tab" class="tab-content active">
+            <div class="section">
+                <h2>界面设置</h2>
+                <div class="form-group">
+                    <label class="form-label">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="auto-inject">
+                            <span>自动在支持的页面注入计算器</span>
+                        </div>
+                    </label>
+                    <p class="form-description">在支持的电商和广告平台自动显示ROI计算器悬浮窗口</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="show-notifications">
+                            <span>显示通知</span>
+                        </div>
+                    </label>
+                    <p class="form-description">计算完成和数据同步时显示桌面通知</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">语言</label>
+                    <select class="form-control" id="language">
+                        <option value="zh-CN">简体中文</option>
+                        <option value="en-US">English</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>服务器设置</h2>
+                <div class="form-group">
+                    <label class="form-label">API服务器地址</label>
+                    <input type="text" class="form-control" id="api-url" placeholder="http://localhost:8787">
+                    <p class="form-description">用于数据同步的API服务器地址</p>
+                </div>
+
+                <div class="form-group">
+                    <button class="btn btn-secondary" onclick="testConnection()">测试连接</button>
+                    <div id="connection-status" style="display: inline-block; margin-left: 12px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 计算设置 -->
+        <div id="calculation-tab" class="tab-content">
+            <div class="section">
+                <h2>默认计算参数</h2>
+                <div class="form-group">
+                    <label class="form-label">默认平台费率 (%)</label>
+                    <input type="number" class="form-control" id="default-platform-rate" step="0.01" min="0" max="100">
+                    <p class="form-description">新计算时的默认平台费率</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="auto-calculate">
+                            <span>自动计算ROI</span>
+                        </div>
+                    </label>
+                    <p class="form-description">提取到页面数据后自动计算ROI</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="auto-save">
+                            <span>自动保存计算结果</span>
+                        </div>
+                    </label>
+                    <p class="form-description">完成计算后自动保存到历史记录</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据管理 -->
+        <div id="data-tab" class="tab-content">
+            <div class="section">
+                <h2>数据同步</h2>
+                <div class="form-group">
+                    <button class="btn btn-primary" onclick="syncNow()">立即同步</button>
+                    <div id="sync-status" style="margin-top: 12px;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="auto-sync">
+                            <span>自动同步</span>
+                        </div>
+                    </label>
+                    <p class="form-description">定期自动同步数据到服务器</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>本地数据</h2>
+                <div class="form-group">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>数据类型</th>
+                                <th>记录数</th>
+                                <th>大小</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-stats">
+                            <tr>
+                                <td colspan="4">加载中...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-group">
+                    <button class="btn btn-secondary" onclick="exportData()">导出数据</button>
+                    <button class="btn btn-secondary" onclick="clearData()" style="margin-left: 8px;">清空数据</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关于 -->
+        <div id="about-tab" class="tab-content">
+            <div class="section">
+                <h2>扩展信息</h2>
+                <div class="form-group">
+                    <strong>版本:</strong> <span id="extension-version">1.0.0</span>
+                </div>
+                <div class="form-group">
+                    <strong>名称:</strong> ROI计算器 - 巨量千川版
+                </div>
+                <div class="form-group">
+                    <strong>描述:</strong> 专业的电商广告ROI计算器，支持巨量千川页面数据自动提取和实时计算
+                </div>
+                <div class="form-group">
+                    <strong>支持的网站:</strong>
+                    <ul style="margin-top: 8px; margin-left: 20px;">
+                        <li>巨量千川 (qianchuan.com)</li>
+                        <li>抖音 (douyin.com)</li>
+                        <li>淘宝 (taobao.com)</li>
+                        <li>京东 (jd.com)</li>
+                        <li>拼多多 (pinduoduo.com)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>帮助与支持</h2>
+                <div class="form-group">
+                    <button class="btn btn-secondary" onclick="openHelp()">使用帮助</button>
+                    <button class="btn btn-secondary" onclick="reportBug()" style="margin-left: 8px;">报告问题</button>
+                    <button class="btn btn-secondary" onclick="contactSupport()" style="margin-left: 8px;">联系支持</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-secondary" onclick="resetSettings()">重置设置</button>
+            <button class="btn btn-primary" onclick="saveSettings()">保存设置</button>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

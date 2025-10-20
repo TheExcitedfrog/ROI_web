@@ -1,0 +1,77 @@
+{
+  "timestamp": "2025-10-19T03:04:55.045Z",
+  "testType": "ROI计算器端到端测试",
+  "summary": {
+    "total": 9,
+    "passed": 6,
+    "failed": 3,
+    "passRate": "66.7"
+  },
+  "details": [
+    {
+      "name": "API服务器连接测试",
+      "status": "✅ 通过",
+      "duration": 21,
+      "details": null
+    },
+    {
+      "name": "Web应用访问测试",
+      "status": "✅ 通过",
+      "duration": null,
+      "details": null
+    },
+    {
+      "name": "用户注册流程测试",
+      "status": "✅ 通过",
+      "duration": null,
+      "details": null
+    },
+    {
+      "name": "用户登录流程测试",
+      "status": "✅ 通过",
+      "duration": null,
+      "details": null
+    },
+    {
+      "name": "ROI计算功能测试",
+      "status": "❌ 失败",
+      "duration": null,
+      "details": null
+    },
+    {
+      "name": "计算历史获取测试",
+      "status": "✅ 通过",
+      "duration": null,
+      "details": null
+    },
+    {
+      "name": "用户资料管理测试",
+      "status": "❌ 失败",
+      "duration": null,
+      "details": null
+    },
+    {
+      "name": "用户登出功能测试",
+      "status": "❌ 失败",
+      "duration": null,
+      "details": null
+    },
+    {
+      "name": "数据持久化测试",
+      "status": "✅ 通过",
+      "duration": null,
+      "details": null
+    }
+  ],
+  "testUser": {
+    "id": "j4r75o",
+    "email": "e2e_test_1760843094923@example.com",
+    "name": "端到端测试用户"
+  },
+  "environment": {
+    "nodeVersion": "v18.20.8",
+    "platform": "darwin",
+    "apiUrl": "http://localhost:8787",
+    "webAppUrl": "http://localhost:5173"
+  }
+}

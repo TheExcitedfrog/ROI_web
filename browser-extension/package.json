@@ -1,0 +1,64 @@
+{
+  "name": "roi-calculator-extension",
+  "version": "1.0.0",
+  "description": "ROI计算器Chrome浏览器插件 - 巨量千川版",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:dev && npm run watch",
+    "build": "npm run clean && npm run build:prod",
+    "build:dev": "webpack --mode development --config webpack.config.cjs",
+    "build:prod": "webpack --mode production --config webpack.config.cjs",
+    "watch": "webpack --mode development --config webpack.config.cjs --watch",
+    "clean": "rimraf dist",
+    "lint": "eslint src/**/*.{js,jsx,ts,tsx}",
+    "lint:fix": "eslint src/**/*.{js,jsx,ts,tsx} --fix",
+    "format": "prettier --write src/**/*.{js,jsx,ts,tsx,json,css,html}"
+  },
+  "keywords": [
+    "roi",
+    "calculator",
+    "ecommerce",
+    "advertising",
+    "qianchuan",
+    "bytedance",
+    "chrome-extension"
+  ],
+  "author": "ROI Calculator Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/core": "^7.28.4",
+    "@babel/plugin-transform-runtime": "^7.28.3",
+    "@babel/preset-env": "^7.28.3",
+    "@babel/preset-react": "^7.27.1",
+    "@babel/preset-typescript": "^7.27.1",
+    "@babel/runtime": "^7.28.4",
+    "@types/chrome": "^0.0.266",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@webpack-cli/generators": "^3.0.7",
+    "babel-loader": "^10.0.0",
+    "copy-webpack-plugin": "^12.0.2",
+    "css-loader": "^7.1.2",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.37.2",
+    "html-webpack-plugin": "^5.6.0",
+    "mini-css-extract-plugin": "^2.9.0",
+    "postcss": "^8.4.47",
+    "postcss-loader": "^8.1.1",
+    "prettier": "^3.3.3",
+    "puppeteer": "^24.25.0",
+    "rimraf": "^6.0.1",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.2",
+    "webpack": "^5.94.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.26.2"
+  },
+  "browserslist": [
+    "last 2 Chrome versions"
+  ]
+}

@@ -1,0 +1,45 @@
+name = "roi-calculator-api"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[env.production]
+name = "roi-calculator-api-prod"
+
+[env.staging]
+name = "roi-calculator-api-staging"
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "roi-calculator-db"
+database_id = "997c059d-88bf-4ae1-bab1-6d61be1c0ab0"
+
+# KV Storage for sessions - 需要时创建
+# [[kv_namespaces]]
+# binding = "SESSIONS"
+# id = "your-kv-namespace-id"
+# preview_id = "your-preview-kv-namespace-id"
+
+# R2 Storage for file uploads - 需要时创建
+# [[r2_buckets]]
+# binding = "FILES"
+# bucket_name = "roi-calculator-files"
+
+# Environment variables
+[vars]
+JWT_SECRET = "your-jwt-secret-key-here"
+CORS_ORIGIN = "http://localhost:5173"
+ENVIRONMENT = "development"
+
+# Rate limiting (需要付费计划)
+# [limits]
+# cpu_ms = 50000
+
+# Build configuration
+[build]
+command = ""
+
+# Observability
+[observability]
+enabled = true
